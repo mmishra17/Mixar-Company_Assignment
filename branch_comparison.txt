@@ -1,0 +1,71 @@
+NORMALIZATION METHODS COMPARISON
+
+Mesh: branch
+Quantization bin size: 1024
+
+METHOD 1: Min-Max Normalization
+
+Description: Scales all coordinates to [0, 1] based on min and max values.
+Parameters:
+  Min: -0.791016
+  Max: 1.900391
+  Scale: 2.691407
+Quantization Error: 0.000243
+
+METHOD 2: Unit Sphere Normalization
+
+Description: Centers mesh at origin and scales to fit within unit sphere.
+Parameters:
+  Center: [0.08011531 1.08402028 0.13176081]
+  Scale (max distance): 1.291817
+Quantization Error: 0.000489
+
+
+COMPARISON AND ANALYSIS
+
+
+1. COORDINATE RANGE DISTRIBUTION:
+   Min-Max ranges: X=0.6096, Y=0.7061, Z=0.3295
+   Unit Sphere ranges: X=1.2700, Y=1.4711, Z=0.6864
+   Range uniformity (std of ranges):
+     Min-Max: 0.159733
+     Unit Sphere: 0.332793
+   -> Min-Max has more uniform coordinate distribution.
+
+2. QUANTIZATION ERROR:
+   Min-Max: 0.000243
+   Unit Sphere: 0.000489
+   Error ratio (Unit Sphere / Min-Max): 2.01x
+   -> Min-Max has lower quantization error (better precision).
+
+3. STRUCTURE PRESERVATION:
+   Min-Max:
+   - Preserves relative distances between vertices
+   - Maintains original coordinate ranges proportionally
+   - Coordinates in [0, 1] range (simpler quantization)
+   - Better for axis-aligned meshes
+   - Lower quantization error due to direct [0,1] mapping
+
+   Unit Sphere:
+   - Centers mesh at origin (good for rotation-invariant applications)
+   - Preserves shape proportions uniformly in all directions
+   - Coordinates in [-1, 1] range (wider range = more quantization levels)
+   - Better for spherical or rotation-invariant meshes
+   - Higher quantization error due to [-1,1] range requiring more bins
+
+
+CONCLUSION
+
+Overall Assessment: Min-Max normalization preserves mesh structure better.
+
+Reasons:
+1. Lower quantization error (better numerical precision)
+2. Simpler quantization process (direct [0,1] mapping)
+3. More predictable behavior for most mesh types
+4. Better suited for axis-aligned geometries
+
+Application Guidelines:
+- Use Min-Max for: General purpose processing, axis-aligned meshes, 
+                   minimal quantization error, simplicity
+- Use Unit Sphere for: Rotation-invariant tasks, centered geometry requirements,
+                      spherical meshes, uniform scaling

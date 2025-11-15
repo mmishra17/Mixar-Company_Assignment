@@ -1,0 +1,80 @@
+RECONSTRUCTION ERROR ANALYSIS
+
+Mesh: branch
+Quantization bin size: 1024
+
+ERROR METRICS SUMMARY
+
+
+Min-Max:
+  MSE Overall: 0.00000057
+  MSE Per Axis (X, Y, Z): [5.59102351e-07 6.05280571e-07 5.49354421e-07]
+  MAE Overall: 0.00065316
+  MAE Per Axis (X, Y, Z): [0.0006499  0.00067685 0.00063274]
+  RMSE Overall: 0.00075581
+  RMSE Per Axis (X, Y, Z): [0.00074773 0.000778   0.00074118]
+
+Unit Sphere:
+  MSE Overall: 0.00000053
+  MSE Per Axis (X, Y, Z): [5.39645318e-07 5.23075328e-07 5.37859826e-07]
+  MAE Overall: 0.00063161
+  MAE Per Axis (X, Y, Z): [0.00063677 0.00062525 0.00063282]
+  RMSE Overall: 0.00073043
+  RMSE Per Axis (X, Y, Z): [0.00073461 0.00072324 0.00073339]
+
+
+COMPARISON AND ANALYSIS
+
+
+Best Methods:
+  Lowest MAE: Unit Sphere (0.00063161)
+  Lowest MSE: Unit Sphere (0.00000053)
+  Lowest RMSE: Unit Sphere (0.00073043)
+
+Error Comparison:
+  Min-Max vs Unit Sphere:
+    MAE ratio: 0.9670x
+    MSE ratio: 0.9340x
+
+Error Distribution Per Axis:
+  Min-Max:
+    X-axis MAE: 0.00064990
+    Y-axis MAE: 0.00067685
+    Z-axis MAE: 0.00063274
+    Axis with highest error: Y
+    Axis with lowest error: Z
+  Unit Sphere:
+    X-axis MAE: 0.00063677
+    Y-axis MAE: 0.00062525
+    Z-axis MAE: 0.00063282
+    Axis with highest error: X
+    Axis with lowest error: Y
+
+
+CONCLUSION
+
+
+Which normalization and quantization combination gives the least error?
+
+Based on the analysis, Unit Sphere normalization with quantization (bin size=1024) produces the least reconstruction error.
+Specifically:
+- MAE: 0.00063161
+- MSE: 0.00000053
+- RMSE: 0.00073043
+
+What pattern do you observe?
+
+1. Unit Sphere normalization may produce lower error for certain meshes because:
+   - It preserves geometric proportions more uniformly
+   - Centering at origin can help with error distribution
+
+2. The error difference between methods is relatively small (< 1.5x), indicating that both normalization methods perform similarly for this mesh.
+
+3. Error distribution across axes:
+   - Error varies across axes by up to 1.08x
+   - This suggests that the mesh geometry has different scales or complexities along different axes, which affects quantization precision.
+
+4. Recommendations:
+   - For this mesh type, use Unit Sphere normalization for minimal error
+   - Consider the application requirements: Min-Max is better for axis-aligned meshes, while Unit Sphere is better for rotation-invariant applications
+   - The quantization bin size of 1024 provides good balance between precision and storage efficiency

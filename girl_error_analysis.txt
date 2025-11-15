@@ -1,0 +1,84 @@
+================================================================================
+RECONSTRUCTION ERROR ANALYSIS
+================================================================================
+
+Mesh: girl
+Quantization bin size: 1024
+
+--------------------------------------------------------------------------------
+ERROR METRICS SUMMARY
+--------------------------------------------------------------------------------
+
+Min-Max:
+  MSE Overall: 0.00000016
+  MSE Per Axis (X, Y, Z): [1.52885227e-07 1.58292033e-07 1.57069473e-07]
+  MAE Overall: 0.00034306
+  MAE Per Axis (X, Y, Z): [0.0003397  0.00034438 0.00034511]
+  RMSE Overall: 0.00039507
+  RMSE Per Axis (X, Y, Z): [0.00039101 0.00039786 0.00039632]
+
+Unit Sphere:
+  MSE Overall: 0.00000009
+  MSE Per Axis (X, Y, Z): [9.51829390e-08 9.08423094e-08 8.97814157e-08]
+  MAE Overall: 0.00026322
+  MAE Per Axis (X, Y, Z): [0.00026888 0.00026231 0.00025845]
+  RMSE Overall: 0.00030321
+  RMSE Per Axis (X, Y, Z): [0.00030852 0.0003014  0.00029964]
+
+================================================================================
+COMPARISON AND ANALYSIS
+================================================================================
+
+Best Methods:
+  Lowest MAE: Unit Sphere (0.00026322)
+  Lowest MSE: Unit Sphere (0.00000009)
+  Lowest RMSE: Unit Sphere (0.00030321)
+
+Error Comparison:
+  Min-Max vs Unit Sphere:
+    Unit Sphere has 23.27% lower MAE
+    Unit Sphere MAE: 0.00026322
+    Min-Max MAE: 0.00034306
+
+Error Distribution Per Axis:
+  Min-Max:
+    X-axis MAE: 0.00033970
+    Y-axis MAE: 0.00034438
+    Z-axis MAE: 0.00034511
+    Axis with highest error: Z
+    Axis with lowest error: X
+  Unit Sphere:
+    X-axis MAE: 0.00026888
+    Y-axis MAE: 0.00026231
+    Z-axis MAE: 0.00025845
+    Axis with highest error: X
+    Axis with lowest error: Z
+
+================================================================================
+CONCLUSION
+================================================================================
+
+Which normalization and quantization combination gives the least error?
+
+Based on the analysis, Unit Sphere normalization with quantization (bin size=1024) produces the least reconstruction error.
+Specifically:
+- MAE: 0.00026322
+- MSE: 0.00000009
+- RMSE: 0.00030321
+
+What pattern do you observe?
+
+1. Unit Sphere normalization may produce lower error for certain meshes because:
+   - It preserves geometric proportions more uniformly
+   - Centering at origin can help with error distribution
+
+2. The error difference between methods is relatively small (< 1.5x), indicating that both normalization methods perform similarly for this mesh.
+
+3. Error distribution across axes:
+   - Error varies across axes by up to 1.34x
+   - This suggests that the mesh geometry has different scales or complexities along different axes, which affects quantization precision.
+
+4. Recommendations:
+   - For this mesh type, use Unit Sphere normalization for minimal error
+   - Consider the application requirements: Min-Max is better for axis-aligned meshes, while Unit Sphere is better for rotation-invariant applications
+   - The quantization bin size of 1024 provides good balance between precision and storage efficiency

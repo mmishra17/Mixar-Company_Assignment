@@ -1,0 +1,29 @@
+================================================================================
+PROCESSING SUMMARY REPORT
+================================================================================
+
+Total meshes processed: 9
+
+Processed meshes:
+  - branch.obj
+  - cylinder.obj
+  - explosive.obj
+  - fence.obj
+  - girl.obj
+  - mesh.obj
+  - person.obj
+  - table.obj
+  - talwar.obj
+
+Generated files for each mesh:
+  - Normalized meshes (Min-Max and Unit Sphere)
+  - Quantized meshes (Min-Max and Unit Sphere)
+  - Reconstructed meshes (Min-Max and Unit Sphere)
+  - Error plots (per-axis and overall comparison)
+  - Comparison documents (normalization and error analysis)
+
+Output directories:
+  - C:\Users\mahiy\OneDrive\Pictures\Documents\Desktop - Copy\Desktop\mesh_preproc\outputs\normalized
+  - C:\Users\mahiy\OneDrive\Pictures\Documents\Desktop - Copy\Desktop\mesh_preproc\outputs\quantized
+  - C:\Users\mahiy\OneDrive\Pictures\Documents\Desktop - Copy\Desktop\mesh_preproc\outputs\reconstructed
+  - C:\Users\mahiy\OneDrive\Pictures\Documents\Desktop - Copy\Desktop\mesh_preproc\outputs\plots

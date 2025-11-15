@@ -1,0 +1,76 @@
+================================================================================
+NORMALIZATION METHODS COMPARISON
+================================================================================
+
+Mesh: person
+Quantization bin size: 1024
+
+--------------------------------------------------------------------------------
+METHOD 1: Min-Max Normalization
+--------------------------------------------------------------------------------
+Description: Scales all coordinates to [0, 1] based on min and max values.
+Parameters:
+  Min: -0.843750
+  Max: 1.878906
+  Scale: 2.722656
+Quantization Error: 0.000239
+
+--------------------------------------------------------------------------------
+METHOD 2: Unit Sphere Normalization
+--------------------------------------------------------------------------------
+Description: Centers mesh at origin and scales to fit within unit sphere.
+Parameters:
+  Center: [0.00195507 1.22864682 0.01016355]
+  Scale (max distance): 1.253232
+Quantization Error: 0.000508
+
+================================================================================
+COMPARISON AND ANALYSIS
+================================================================================
+
+1. COORDINATE RANGE DISTRIBUTION:
+   Min-Max ranges: X=0.6191, Y=0.6901, Z=0.1456
+   Unit Sphere ranges: X=1.3450, Y=1.4992, Z=0.3164
+   Range uniformity (std of ranges):
+     Min-Max: 0.241675
+     Unit Sphere: 0.525040
+   -> Min-Max has more uniform coordinate distribution.
+
+2. QUANTIZATION ERROR:
+   Min-Max: 0.000239
+   Unit Sphere: 0.000508
+   Error ratio (Unit Sphere / Min-Max): 2.12x
+   -> Min-Max has lower quantization error (better precision).
+
+3. STRUCTURE PRESERVATION:
+   Min-Max:
+   - Preserves relative distances between vertices
+   - Maintains original coordinate ranges proportionally
+   - Coordinates in [0, 1] range (simpler quantization)
+   - Better for axis-aligned meshes
+   - Lower quantization error due to direct [0,1] mapping
+
+   Unit Sphere:
+   - Centers mesh at origin (good for rotation-invariant applications)
+   - Preserves shape proportions uniformly in all directions
+   - Coordinates in [-1, 1] range (wider range = more quantization levels)
+   - Better for spherical or rotation-invariant meshes
+   - Higher quantization error due to [-1,1] range requiring more bins
+
+================================================================================
+CONCLUSION
+================================================================================
+
+Overall Assessment: Min-Max normalization preserves mesh structure better.
+
+Reasons:
+1. Lower quantization error (better numerical precision)
+2. Simpler quantization process (direct [0,1] mapping)
+3. More predictable behavior for most mesh types
+4. Better suited for axis-aligned geometries
+
+Application Guidelines:
+- Use Min-Max for: General purpose processing, axis-aligned meshes, 
+                   minimal quantization error, simplicity
+- Use Unit Sphere for: Rotation-invariant tasks, centered geometry requirements,
+                      spherical meshes, uniform scaling

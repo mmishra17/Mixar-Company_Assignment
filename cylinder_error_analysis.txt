@@ -1,0 +1,83 @@
+
+RECONSTRUCTION ERROR ANALYSIS
+
+
+Mesh: cylinder
+Quantization bin size: 1024
+
+ERROR METRICS SUMMARY
+
+Min-Max:
+  MSE Overall: 0.00000015
+  MSE Per Axis (X, Y, Z): [2.30467663e-07 0.00000000e+00 2.30467663e-07]
+  MAE Overall: 0.00028206
+  MAE Per Axis (X, Y, Z): [0.00042309 0.         0.00042309]
+  RMSE Overall: 0.00039198
+  RMSE Per Axis (X, Y, Z): [0.00048007 0.         0.00048007]
+
+Unit Sphere:
+  MSE Overall: 0.00000049
+  MSE Per Axis (X, Y, Z): [6.11117419e-07 2.61798553e-07 6.11117419e-07]
+  MAE Overall: 0.00063052
+  MAE Per Axis (X, Y, Z): [0.00068994 0.00051166 0.00068994]
+  RMSE Overall: 0.00070333
+  RMSE Per Axis (X, Y, Z): [0.00078174 0.00051166 0.00078174]
+
+
+COMPARISON AND ANALYSIS
+
+
+Best Methods:
+  Lowest MAE: Min-Max (0.00028206)
+  Lowest MSE: Min-Max (0.00000015)
+  Lowest RMSE: Min-Max (0.00039198)
+
+Error Comparison:
+  Min-Max vs Unit Sphere:
+    Min-Max has 55.26% lower MAE
+    Min-Max MAE: 0.00028206
+    Unit Sphere MAE: 0.00063052
+
+Error Distribution Per Axis:
+  Min-Max:
+    X-axis MAE: 0.00042309
+    Y-axis MAE: 0.00000000
+    Z-axis MAE: 0.00042309
+    Axis with highest error: X
+    Axis with lowest error: Y
+  Unit Sphere:
+    X-axis MAE: 0.00068994
+    Y-axis MAE: 0.00051166
+    Z-axis MAE: 0.00068994
+    Axis with highest error: Z
+    Axis with lowest error: Y
+
+
+CONCLUSION
+
+
+Which normalization and quantization combination gives the least error?
+
+Based on the analysis, Min-Max normalization with quantization (bin size=1024) produces the least reconstruction error.
+Specifically:
+- MAE: 0.00028206
+- MSE: 0.00000015
+- RMSE: 0.00039198
+
+What pattern do you observe?
+
+1. Min-Max normalization generally produces lower reconstruction error because:
+   - It uses the full [0, 1] range more efficiently for quantization
+   - The quantization process is more direct (no range shifting needed)
+   - Better precision preservation in the normalized space
+
+2. There is a significant error difference (2.24x) between methods, indicating that the choice of normalization method matters for this mesh type.
+
+3. Error distribution across axes:
+   - Error varies across axes by up to 0.00x
+   - This suggests that the mesh geometry has different scales or complexities along different axes, which affects quantization precision.
+
+4. Recommendations:
+   - For this mesh type, use Min-Max normalization for minimal error
+   - Consider the application requirements: Min-Max is better for axis-aligned meshes, while Unit Sphere is better for rotation-invariant applications
+   - The quantization bin size of 1024 provides good balance between precision and storage efficiency
